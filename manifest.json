@@ -1,0 +1,19 @@
+{
+  "name": "DocHub",
+  "short_name": "DocHub",
+  "description": "Your private, encrypted document space.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f7fb",
+  "theme_color": "#1769e0",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

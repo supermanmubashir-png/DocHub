@@ -1,5 +1,5 @@
 const CACHE='dochub-shell-v4';
-const ENGINE_URL='https://cdn.jsdelivr.net/npm/@p10node/office-engine@0.21.0/dist/office-engine.embed.js';
+const ENGINE_URL='https://cdn.jsdelivr.net/npm/@p10node/office-engine@0.21.1/dist/office-engine.embed.js';
 const CORE=['./','./index.html','./manifest.json','./icon.png'];
 const DB='dochub-private-v1';
 function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,2);r.onupgradeneeded=()=>{const d=r.result;for(const name of ['libraryItems','encryptedItems','metadata','shareInbox'])if(!d.objectStoreNames.contains(name))d.createObjectStore(name,{keyPath:'id'});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}

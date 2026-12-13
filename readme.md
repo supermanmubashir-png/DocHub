@@ -10,7 +10,7 @@ Vault files are encrypted before being written to IndexedDB using AES-256-GCM an
 There is no password reset or recovery key. If both credentials are lost, vault contents cannot be decrypted. Export an encrypted vault backup and keep your credentials safe. Browser storage can still be cleared by the user or operating system.
 
 ## Document editing
-DOCX, XLSX, PPTX, legacy DOC/XLS/PPT, RTF, OpenDocument, CSV, text, Markdown, HTML and SVG editing is provided by the MIT-licensed `@p10node/office-engine` v0.21.0 embedded in the browser through its standalone build. The pinned editor bundle is downloaded from jsDelivr the first time an editable Office document is opened and then cached by the service worker for later offline sessions. Saved document bytes are written back to the correct DocHub storage (Library or encrypted Vault).
+DOCX, XLSX, PPTX, legacy DOC/XLS/PPT, RTF, OpenDocument, CSV, text, Markdown, HTML and SVG editing is provided by the MIT-licensed `@p10node/office-engine` v0.21.1 embedded in the browser through its standalone build. The pinned editor bundle is downloaded from jsDelivr the first time an editable Office document is opened and then cached by the service worker for later offline sessions. Saved document bytes are written back to the correct DocHub storage (Library or encrypted Vault).
 
 PDFs use the browser PDF viewer in this build and are read-only; the private notes field does not modify existing PDF page content. Full PDF text editing/annotation is not part of this editor integration.
 

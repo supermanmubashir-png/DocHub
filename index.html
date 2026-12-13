@@ -96,7 +96,7 @@
 <script>
 'use strict';
 const DB='dochub-private-v1', LIBRARY='libraryItems', ITEMS='encryptedItems', META='metadata', INBOX='shareInbox', VERIFY='dochub-vault-check-v1';
-const OFFICE_URL='https://cdn.jsdelivr.net/npm/@p10node/office-engine@0.21.0/dist/office-engine.embed.js';
+const OFFICE_URL='https://cdn.jsdelivr.net/npm/@p10node/office-engine@0.21.1/dist/office-engine.embed.js';
 let db=null,vaultMeta=null,vaultKey=null,libraryDocs=[],vaultDocs=[],documents=[],openTabs=[],activeId=null,currentUrl=null,officeMount=null,officeLoadPromise=null,filter='All',idleTimer=null,lastActivity=Date.now(),importTarget='library',pendingMoveId=null;
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),encoder=new TextEncoder(),decoder=new TextDecoder();
 function toast(s){const e=$('#toast');e.textContent=s;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2500)}

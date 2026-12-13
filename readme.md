@@ -1,34 +1,30 @@
 # DocHub
 
-A mobile-first, One UI-inspired offline PWA with an encrypted local document vault.
+A responsive, One UI-inspired, offline-first document PWA with optional encrypted storage.
 
-## Files
-- `index.html` — app interface and logic
-- `manifest.json` — PWA metadata
-- `sw.js` — offline app-shell cache
-- `readme.md` — project notes
-- `icon.png` — app icon asset
+## PIN and password are optional
+DocHub opens directly without asking for a PIN or password. Normal Library files are stored in the browser's IndexedDB. To protect selected files, open **Vault**, create a PIN and password, then add files to that Vault or use a file's **Move to Secure Vault** action.
 
-## Included
-- DocHub branding and a redesigned Home dashboard
-- Samsung One UI-inspired bottom navigation fixed above page content with safe-area support
-- Responsive phone, tablet and desktop layout
-- Device file picker and drag-and-drop importing
-- All imported files encrypted before storage using AES-256-GCM
-- PBKDF2-SHA-256 key derivation with 600,000 iterations
-- PIN + password setup and unlock; credentials and keys are not persisted
-- Lock button, background lock and inactivity timeout
-- PDF browser preview, image preview, text editing drafts, favorites and delete
-- Encrypted backup export and restore
-- Offline app shell via service worker
+Vault files are encrypted before being written to IndexedDB using AES-256-GCM and a PBKDF2-SHA-256 key derived from the PIN and password (600,000 iterations). The key and credentials are kept only in memory during an unlocked session. The normal Library is not encrypted; use the optional Vault for files that need encryption.
 
-## Vault security
-First launch requires a PIN of 6–12 digits and a password of at least 8 characters. The encryption key is derived in memory and is not persisted. Each imported document (including its filename and metadata) is encrypted with a fresh AES-GCM IV before being written to IndexedDB. Backups contain ciphertext records and vault verification metadata.
+There is no password reset or recovery key. If both credentials are lost, vault contents cannot be decrypted. Export an encrypted vault backup and keep your credentials safe. Browser storage can still be cleared by the user or operating system.
 
-**There is no password reset or recovery key.** Losing both credentials makes vault contents unrecoverable. Export an encrypted backup and store it somewhere safe. Browser storage can still be erased by the user or operating system. Use HTTPS so Web Crypto and service workers are available.
+## Document editing
+DOCX, XLSX, PPTX, legacy DOC/XLS/PPT, RTF, OpenDocument, CSV, text, Markdown, HTML and SVG editing is provided by the MIT-licensed `@p10node/office-engine` v0.21.0 embedded in the browser through its standalone build. The pinned editor bundle is downloaded from jsDelivr the first time an editable Office document is opened and then cached by the service worker for later offline sessions. Saved document bytes are written back to the correct DocHub storage (Library or encrypted Vault).
 
-## File compatibility
-Common document, spreadsheet, presentation, text, image, ebook and archive extensions are recognized. This version includes native browser PDF and image previews plus a simple editable text workspace. Other imported originals are securely stored and can be exported, but full Office editing, PDF page manipulation and OCR are not included yet.
+PDFs use the browser PDF viewer in this build and are read-only; the private notes field does not modify existing PDF page content. Full PDF text editing/annotation is not part of this editor integration.
+
+**Touch limitation:** the Office engine documents its editing UI as primarily mouse/keyboard oriented. On touch-only screens, reading/scrolling/zooming works, but some spreadsheet cell-drag selection and slide-shape movement are limited. Complex edits are best on a device with a mouse and keyboard.
+
+Office engine license: MIT © p10node. See https://github.com/p10node/office-engine/blob/main/LICENSE.
+
+## Android file opening
+The installed PWA registers as a file **share target** on supported Android browsers. From the Android Files app, use **Share → DocHub** to pass a file into the DocHub Library. The app also declares the File Handling API for desktop Chromium PWAs.
+
+Android Chrome does not currently support the PWA File Handling API's direct operating-system **Open with** registration. Therefore this web app cannot guarantee it will appear in Android's direct Open with list. The Android share sheet route is the PWA-compatible alternative. If DocHub is not listed, install the PWA from the browser and try again.
+
+## Offline
+The app shell is precached. Office editing requires one initial download of the pinned editor bundle; the service worker caches it after a successful fetch. Shared-file receiving and PWA installation require a supporting browser and HTTPS.
 
 ## Publish
-Keep all five files in the repository root and publish the `main` branch root through GitHub Pages.
+Keep the five files in the repository root and publish the `main` branch root using GitHub Pages.

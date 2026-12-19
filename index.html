@@ -23,7 +23,7 @@
 @media(max-width:680px){.topbar{padding:10px 14px}.main{padding:14px}.brand img{width:36px;height:36px}.brandname{font-size:18px}.hero{padding:20px;border-radius:22px}.summary{gap:7px}.stat{padding:11px}.stat strong{font-size:19px}.quickgrid{grid-template-columns:repeat(2,1fr)}.quick{min-height:80px}.gridfiles{grid-template-columns:repeat(2,minmax(0,1fr))}.readerbody{padding:7px}.readerhead .btn{padding:8px}.pdfview{height:66vh}.office-host{height:70dvh;min-height:440px}.office-host>div{min-height:440px}}
 @media(min-width:900px){.main{padding:26px}.hero{padding:30px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style>
+<style id="mirstudio-credit-style">.mirstudio-credit{position:fixed;z-index:4;left:50%;bottom:max(6px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:7px;max-width:calc(100vw - 16px);padding:6px 11px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(12,16,27,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:rgba(255,255,255,.72);font:500 10px/1.25 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.015em;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.12);pointer-events:none}.mirstudio-credit strong{color:rgba(255,255,255,.94);font-weight:700}.mirstudio-credit a{color:#b9d8ff;text-decoration:none;font-weight:700;pointer-events:auto}.mirstudio-credit a:hover{text-decoration:underline}@media(max-width:360px){.mirstudio-credit{font-size:9px;padding:5px 8px;gap:5px}}@media(prefers-reduced-motion:reduce){.mirstudio-credit{backdrop-filter:none;-webkit-backdrop-filter:none}}</style></style>
 </head>
 <body>
 <div class="vaultaccess" id="vaultAccess">
@@ -185,4 +185,5 @@ async function boot(){try{db=await openDB();vaultMeta=await getMeta();wire();con
 boot();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('Service worker registration failed',error)));
 </script>
+<footer class="mirstudio-credit" aria-label="MirStudio project credit"><strong>MirStudio</strong><span>· A project by MirStudio</span><span>· © 2026</span><a href="https://supermanmubashir-png.github.io/MirStudio/" target="_blank" rel="noopener noreferrer">Visit MirStudio ↗</a></footer>
 </body></html>
